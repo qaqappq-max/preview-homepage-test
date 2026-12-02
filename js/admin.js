@@ -2,7 +2,8 @@
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; };
+  // 따옴표까지 바꿔서 속성값(value="...")에 넣어도 안전합니다
+    var esc = function (t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
   var CAT = { led: 'LED 부스', event: '행사·컨퍼런스', tv: 'TV·디스플레이' };
   var toast = function (msg, bad) { var t = $('.adm-toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); clearTimeout(t._h); t._h = setTimeout(function () { t.textContent = ''; }, 5000); };
 

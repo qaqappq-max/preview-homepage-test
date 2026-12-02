@@ -411,7 +411,8 @@
   if (jobsData && jobsUl) {
     var JOBS = [];
     try { JOBS = JSON.parse(jobsData.textContent).filter(function (j) { return j.open !== false; }); } catch (err) {}
-    var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; };
+    // 따옴표까지 바꿔서 속성값(value="...")에 넣어도 안전합니다
+    var esc = function (t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
     var mailto = function (j) {
       var mail = (document.querySelector('.cr-mail b') || {}).textContent || 'preview@pvw.co.kr';
       return 'mailto:' + mail + '?subject=' + encodeURIComponent('[지원] ' + (j ? j.title : '') + ' / 이름');
