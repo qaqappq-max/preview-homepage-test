@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>관리자 | PREVIEW</title>
+<meta name="theme-color" content="#171c60">
+<link rel="icon" href="images/icon-32.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm">
+<header class="adm-hd">
+  <a class="logo" href="index.html"><img class="logo-c" src="images/logo.png" alt="Preview 홈" width="414" height="275"></a>
+  <span class="adm-hd-t">관리자</span>
+  <nav class="adm-hd-nav" hidden>
+    <a href="index.html" target="_blank" rel="noopener">사이트 보기</a>
+    <a href="portfolio.html">시공사례에서 분류하기</a>
+    <button type="button" id="logout">로그아웃</button>
+  </nav>
+</header>
+
+<main class="adm-main">
+  <!-- 관리 서버 없이 열었을 때 -->
+  <section class="adm-card adm-off" id="offline" hidden>
+    <h1>관리 서버가 켜져 있지 않습니다</h1>
+    <p>홈페이지 수정은 관리자 PC에서 관리 서버를 켠 뒤에 할 수 있습니다.</p>
+    <ol>
+      <li>홈페이지 폴더에서 명령 창을 엽니다.</li>
+      <li><code>python admin_server.py</code> 를 실행합니다.</li>
+      <li>브라우저에서 <code>http://localhost:8000/admin.html</code> 을 엽니다.</li>
+    </ol>
+  </section>
+
+  <!-- 로그인 -->
+  <section class="adm-card adm-login" id="login" hidden>
+    <h1>관리자 로그인</h1>
+    <form id="loginForm">
+      <div class="field"><label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <p class="form-msg" role="status"></p>
+      <button class="btn btn-primary" type="submit">로그인</button>
+    </form>
+  </section>
+
+  <!-- 관리 화면 -->
+  <section id="dash" hidden>
+    <nav class="adm-tabs" role="tablist" aria-label="관리 메뉴">
+      <button type="button" role="tab" aria-selected="true" data-tab="works">시공사례</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="site">홈페이지 문구</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="jobs">채용공고</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="pw">비밀번호</button>
+    </nav>
+    <p class="adm-toast" role="status" aria-live="polite"></p>
+
+    <!-- 시공사례 -->
+    <div class="adm-panel" data-panel="works">
+      <details class="adm-card adm-new" id="newWork">
+        <summary>시공사례 추가</summary>
+        <form id="workForm">
+          <div class="form-row">
+            <div class="field"><label for="w-event">행사명 <span class="req">*</span></label><input id="w-event" name="event" required placeholder="2026 KIMES"></div>
+            <div class="field"><label for="w-client">고객사</label><input id="w-client" name="client" placeholder="회사 이름"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="w-place">장소</label><input id="w-place" name="place" placeholder="COEX"></div>
+            <div class="field"><label for="w-year">연도</label><input id="w-year" name="year" inputmode="numeric" maxlength="4" placeholder="2026"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="w-partner">함께한 협력사</label><input id="w-partner" name="partner" list="partnerList" placeholder="직접 시공이면 비워 두세요"><datalist id="partnerList"></datalist></div>
+            <fieldset class="field"><legend>분류 <span class="req">*</span></legend>
+              <div class="adm-cats">
+                <label><input type="checkbox" name="cats" value="led" checked> LED 부스</label>
+                <label><input type="checkbox" name="cats" value="event"> 행사·컨퍼런스</label>
+                <label><input type="checkbox" name="cats" value="tv"> TV·디스플레이</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="field"><label for="w-imgs">사진 <span class="req">*</span> <small>첫 사진이 목록 표지가 됩니다 (최대 8장)</small></label>
+            <input id="w-imgs" type="file" accept="image/*" multiple>
+            <div class="adm-previews" id="previews"></div></div>
+          <p class="form-msg" role="status"></p>
+          <button class="btn btn-primary" type="submit">추가하기</button>
+        </form>
+      </details>
+
+      <div class="adm-card">
+        <div class="adm-list-head">
+          <h2>등록된 시공사례 <span id="workCount"></span></h2>
+          <input type="search" id="workQ" placeholder="행사명, 고객사, 협력사로 찾기" aria-label="시공사례 찾기">
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl adm-tbl">
+            <thead><tr><th scope="col">사진</th><th scope="col">행사 · 고객사</th><th scope="col">연도</th><th scope="col">협력사</th><th scope="col">분류</th><th scope="col"><span class="sr">관리</span></th></tr></thead>
+            <tbody id="workRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 홈페이지 문구 -->
+    <div class="adm-panel" data-panel="site" hidden>
+      <form class="adm-card" id="siteForm">
+        <h2>메인 첫 화면</h2>
+        <div class="form-row">
+          <div class="field"><label for="s-en1">영문 첫 줄</label><input id="s-en1" name="hero_en_1"></div>
+          <div class="field"><label for="s-en2">영문 둘째 줄</label><input id="s-en2" name="hero_en_2"></div>
+        </div>
+        <div class="field"><label for="s-title">한글 제목</label><input id="s-title" name="hero_title"></div>
+        <div class="field"><label for="s-desc">설명 문장</label><textarea id="s-desc" name="hero_desc" rows="3"></textarea></div>
+        <h2>회사 정보 <small>모든 페이지에 한 번에 바뀝니다</small></h2>
+        <div class="form-row">
+          <div class="field"><label for="s-email">이메일</label><input id="s-email" name="email" type="email"></div>
+          <div class="field"><label for="s-addr">주소</label><input id="s-addr" name="address"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="s-ceo">대표</label><input id="s-ceo" name="ceo"></div>
+          <div class="field"><label for="s-biz">사업자등록번호</label><input id="s-biz" name="bizno"></div>
+        </div>
+        <p class="form-msg" role="status"></p>
+        <button class="btn btn-primary" type="submit">저장하기</button>
+      </form>
+    </div>
+
+    <!-- 채용공고 -->
+    <div class="adm-panel" data-panel="jobs" hidden>
+      <div class="adm-card">
+        <div class="adm-list-head"><h2>채용공고</h2><button type="button" class="btn btn-line btn-sm" id="addJob">공고 추가</button></div>
+        <div id="jobForms"></div>
+        <p class="form-msg" role="status"></p>
+        <button class="btn btn-primary" type="button" id="saveJobs">채용공고 저장하기</button>
+      </div>
+    </div>
+
+    <!-- 비밀번호 -->
+    <div class="adm-panel" data-panel="pw" hidden>
+      <form class="adm-card adm-narrow" id="pwForm">
+        <h2>비밀번호 바꾸기</h2>
+        <div class="field"><label for="pw-old">지금 비밀번호</label><input id="pw-old" type="password" autocomplete="current-password" required></div>
+        <div class="field"><label for="pw-new">새 비밀번호 (8자 이상)</label><input id="pw-new" type="password" autocomplete="new-password" minlength="8" required></div>
+        <p class="form-msg" role="status"></p>
+        <button class="btn btn-primary" type="submit">바꾸기</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- 사례 수정 창 -->
+<dialog class="adm-dlg" id="editDlg" aria-labelledby="editT">
+  <form method="dialog" id="editForm">
+    <h2 id="editT">사례 수정</h2>
+    <div class="field"><label for="e-event">행사명</label><input id="e-event" name="event" required></div>
+    <div class="form-row">
+      <div class="field"><label for="e-client">고객사</label><input id="e-client" name="client"></div>
+      <div class="field"><label for="e-place">장소</label><input id="e-place" name="place"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label for="e-year">연도</label><input id="e-year" name="year" maxlength="4"></div>
+      <div class="field"><label for="e-partner">협력사</label><input id="e-partner" name="partner" list="partnerList"></div>
+    </div>
+    <p class="form-msg" role="status"></p>
+    <div class="adm-dlg-btns">
+      <button type="button" class="btn btn-line" value="cancel" id="editCancel">취소</button>
+      <button type="submit" class="btn btn-primary" id="editSave">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

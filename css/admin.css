@@ -1,0 +1,75 @@
+/* 관리자 페이지 */
+.adm { background: var(--paper-2); min-height: 100vh; }
+.adm-hd { display: flex; align-items: center; gap: 16px; padding: 14px 32px; background: #fff; border-bottom: 1px solid var(--line); }
+.adm-hd .logo img { height: 44px; }
+.adm-hd-t { font-size: 16px; font-weight: 800; padding: 4px 10px; border-radius: 6px; background: var(--blue-tint); color: var(--blue); }
+.adm-hd-nav { margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 15px; font-weight: 600; }
+.adm-hd-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.adm-hd-nav button { height: 38px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 4px; background: #fff; cursor: pointer; font-weight: 650; }
+.adm-main { max-width: 1240px; margin: 0 auto; padding: 32px 32px 80px; }
+.adm-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 28px 32px; margin-bottom: 20px; }
+.adm-card h1 { font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+.adm-card h2 { font-size: 20px; font-weight: 800; margin: 4px 0 18px; }
+.adm-card h2 small { font-size: 13px; font-weight: 500; color: var(--ink-3); margin-left: 8px; }
+.adm-card form > h2:not(:first-child) { margin-top: 32px; }
+.adm-login, .adm-off, .adm-narrow { max-width: 460px; margin: 60px auto; }
+.adm-off ol { margin-top: 14px; padding-left: 20px; list-style: decimal; color: var(--ink-2); }
+.adm-off code { padding: 2px 6px; border-radius: 4px; background: var(--paper-2); font-size: 14px; }
+.adm-login form, .adm-card form { display: grid; gap: 18px; }
+.adm-tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--line-2); }
+.adm-tabs button { position: relative; padding: 14px 18px; border: 0; background: none; font-size: 16px; font-weight: 700; color: var(--ink-3); cursor: pointer; }
+.adm-tabs button[aria-selected="true"] { color: var(--blue); }
+.adm-tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 3px; background: var(--blue); }
+.adm-toast { min-height: 1.6em; margin-bottom: 8px; font-size: 15px; font-weight: 650; color: var(--sky-ink); }
+.adm-toast.bad { color: var(--red); }
+.adm-new summary { cursor: pointer; font-size: 18px; font-weight: 800; list-style: none; display: flex; align-items: center; gap: 10px; }
+.adm-new summary::before { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 18px; }
+.adm-new[open] summary { margin-bottom: 20px; }
+.adm-new[open] summary::before { content: "−"; }
+.adm-cats { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 12px; }
+.adm-cats label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; }
+.adm-cats input { width: 18px; height: 18px; }
+.field small { font-weight: 500; color: var(--ink-3); margin-left: 6px; }
+.adm-previews { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.adm-previews img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.adm-list-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.adm-list-head h2 { margin: 0; }
+.adm-list-head input { width: 300px; height: 42px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 21px; }
+.adm-tbl td, .adm-tbl th { vertical-align: middle; }
+.adm-tbl img { width: 96px; height: 72px; object-fit: cover; border-radius: 6px; }
+.adm-tbl td b { display: block; color: var(--ink); }
+.adm-tbl .adm-cats { padding: 0; gap: 4px 12px; font-size: 14px; }
+.adm-tbl .adm-cats input { width: 16px; height: 16px; }
+.adm-row-btns { display: flex; gap: 6px; justify-content: flex-end; }
+.adm-row-btns button { height: 34px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 4px; background: #fff; font-size: 13px; font-weight: 650; cursor: pointer; }
+.adm-row-btns button:hover { border-color: var(--ink); }
+.adm-row-btns .del:hover { border-color: var(--red); color: var(--red); }
+.adm-job { border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 14px; display: grid; gap: 14px; }
+.adm-job-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.adm-job-head b { font-size: 17px; }
+.adm-job-head label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 650; }
+.adm-job textarea { min-height: 96px; }
+.adm-dlg { width: min(560px, 94vw); border: 0; border-radius: var(--r); padding: 28px; }
+.adm-dlg::backdrop { background: rgba(4,5,14,.55); }
+.adm-dlg form { display: grid; gap: 16px; }
+.adm-dlg h2 { font-size: 20px; font-weight: 800; }
+.adm-dlg-btns { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* 시공사례 페이지의 관리자 분류 창 */
+.adm-pop { position: absolute; z-index: 80; width: 240px; padding: 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line-2); box-shadow: 0 16px 36px -12px rgba(0,0,0,.35); display: grid; gap: 8px; }
+.adm-pop[hidden] { display: none; }
+.adm-pop-t { font-size: 14px; font-weight: 800; line-height: 1.4; margin-bottom: 4px; }
+.adm-pop label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.adm-pop input { width: 18px; height: 18px; }
+.adm-pop-msg { min-height: 1.4em; font-size: 13px; color: var(--sky-ink); }
+.adm-pop-btns { display: flex; gap: 6px; }
+.adm-pop-btns button { flex: 1; height: 34px; border: 1px solid var(--line-2); border-radius: 6px; background: #fff; font-size: 13px; font-weight: 650; cursor: pointer; }
+.adm-note { margin: -8px 0 20px; padding: 12px 16px; border-radius: 10px; background: #e2f4fd; color: var(--sky-ink); font-size: 14px; font-weight: 600; }
+.is-admin .work-a { outline: 1px dashed transparent; }
+.is-admin .work-a:hover { outline-color: var(--sky); outline-offset: 4px; border-radius: var(--r); }
+@media (max-width: 640px) {
+  .adm-main { padding: 20px 14px 60px; }
+  .adm-card { padding: 20px; }
+  .adm-hd { padding: 12px 16px; flex-wrap: wrap; }
+  .adm-list-head input { width: 100%; }
+}
