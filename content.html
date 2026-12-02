@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PREVIEW Content Studio | 전시·행사 LED 콘텐츠 제작</title>
+<meta name="description" content="LED 화면을 아는 팀이 만드는 전시·행사 영상 콘텐츠. 부스 메인 영상, 3D 모션그래픽, 착시(아나모픽) 콘텐츠, 행사 오프닝 영상. LED 해상도에 맞춰 제작하고 현장 송출까지.">
+<meta property="og:site_name" content="PREVIEW Content Studio">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="images/icon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="css/studio.css">
+<script>document.documentElement.classList.add('js'); try { if (sessionStorage.getItem('pv-studio-in') || /[?&]skip/.test(location.search)) document.documentElement.classList.add('entered'); } catch (e) {}</script>
+</head>
+<body>
+
+<!-- 입구: 어두운 화면, 프리뷰 마크, '콘텐츠 확인하기' -->
+<div class="gate" id="gate" aria-hidden="true"><canvas class="gate-field" id="gateField"></canvas></div>
+<div class="gate-fg" id="gateFg" role="dialog" aria-modal="true" aria-labelledby="gateQ">
+  <div class="gate-in">
+    <div class="gate-mark" id="gateMark">
+      <img class="gate-frame" src="images/studio/frame.png" alt="" width="414" height="275">
+      <img class="gate-word" src="images/studio/text.png" alt="Preview" width="414" height="275">
+    </div>
+    <p class="gate-q" id="gateQ"><span>전시, 운영</span> <span>준비되셨나요?</span></p>
+    <p class="gate-sub">이제 화면에 무엇을 띄울지 정할 차례입니다.</p>
+    <button type="button" class="gate-btn" id="gateGo"><span>콘텐츠 확인하기</span><i aria-hidden="true"></i></button>
+  </div>
+  <a class="gate-back" href="index.html">PREVIEW 홈으로</a>
+</div>
+
+<div class="studio" id="studio">
+  <header class="st-hd">
+    <a class="st-logo" href="content.html?skip"><img src="images/logo-white.png" alt="Preview" width="414" height="275"><span>Content Studio</span></a>
+    <nav class="st-nav" aria-label="콘텐츠 스튜디오 메뉴">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#pixelfit">Pixel Fit</a><a href="#process">Process</a>
+    </nav>
+    <a class="st-cta" href="#request">제작 의뢰</a>
+    <a class="st-home" href="index.html">PREVIEW 홈</a>
+  </header>
+
+  <main id="main">
+    <section class="st-hero" aria-labelledby="stTitle">
+      <canvas class="st-field" id="heroField" aria-hidden="true"></canvas>
+      <div class="st-hero-in">
+        <h1 id="stTitle" class="st-title"><span class="ln">Make the</span><span class="ln">Screen <em>Move</em></span></h1>
+        <p class="st-lead">LED 화면을 설치하고 운영하는 팀이 직접 만드는<br>전시·행사 영상 콘텐츠</p>
+        <div class="st-hero-btns">
+          <a class="st-btn st-btn-fill" href="#request">콘텐츠 제작 의뢰</a>
+          <a class="st-btn" href="#work">작업 보기</a>
+        </div>
+      </div>
+      <p class="st-hint" aria-hidden="true">화면 위에서 마우스를 움직여 보세요</p>
+      <div class="st-rgb" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="st-say" aria-label="소개">
+      <p class="st-say-t" id="sayText">전시장의 큰 화면은 무엇을 띄우느냐로 기억됩니다. 우리는 그 화면의 크기와 해상도, 밝기, 보는 거리까지 알고 만듭니다.</p>
+    </section>
+
+    <!-- 포트폴리오: 각 칸에 영상이나 사진을 넣으면 움직이는 그래픽 대신 보입니다.
+         예) <div class="wk-media"><video src="images/studio/work-1.mp4" autoplay muted loop playsinline></video></div> -->
+    <section class="st-sec" id="work" aria-labelledby="workT">
+      <div class="st-head">
+        <h2 id="workT" class="st-h2"><span>Selected</span> <span>Work</span></h2>
+        <p>부스 메인 월, 행사 오프닝, 착시 콘텐츠까지. 화면 크기에 맞춰 처음부터 다시 만든 작업들입니다.</p>
+      </div>
+      <ul class="works-st">
+        <li class="wk wk-a"><div class="wk-media"><canvas data-gen="flow"></canvas></div><div class="wk-cap"><b>부스 메인 LED 영상</b><span>Booth Main Wall</span></div></li>
+        <li class="wk wk-b"><div class="wk-media"><canvas data-gen="anamorphic"></canvas></div><div class="wk-cap"><b>3D 착시 콘텐츠</b><span>Anamorphic</span></div></li>
+        <li class="wk wk-c"><div class="wk-media"><canvas data-gen="bars"></canvas></div><div class="wk-cap"><b>행사 오프닝 영상</b><span>Opening Film</span></div></li>
+        <li class="wk wk-d"><div class="wk-media"><canvas data-gen="rings"></canvas></div><div class="wk-cap"><b>곡면 LED 루프</b><span>Curved Loop</span></div></li>
+        <li class="wk wk-e"><div class="wk-media"><canvas data-gen="type"></canvas></div><div class="wk-cap"><b>키네틱 타이포그래피</b><span>Kinetic Type</span></div></li>
+        <li class="wk wk-f"><div class="wk-media"><canvas data-gen="grid"></canvas></div><div class="wk-cap"><b>인터랙티브 바닥 LED</b><span>Interactive Floor</span></div></li>
+      </ul>
+    </section>
+
+    <section class="st-sec" id="services" aria-labelledby="svcT">
+      <div class="st-head">
+        <h2 id="svcT" class="st-h2"><span>What</span> <span>We Make</span></h2>
+        <p>기획부터 스토리보드, 모션, 현장 송출까지 한 팀이 맡습니다.</p>
+      </div>
+      <ul class="svc">
+        <li><b>부스 메인 영상</b><span>브랜드와 제품을 부스 메인 LED 비율에 맞춰 보여주는 루프 영상</span><canvas data-gen="flow" aria-hidden="true"></canvas></li>
+        <li><b>3D 모션그래픽</b><span>제품 구조와 기술을 3D로 풀어내는 설명 영상</span><canvas data-gen="rings" aria-hidden="true"></canvas></li>
+        <li><b>착시(아나모픽) 콘텐츠</b><span>코너 LED와 곡면 LED에서 튀어나와 보이는 입체 영상</span><canvas data-gen="anamorphic" aria-hidden="true"></canvas></li>
+        <li><b>행사 오프닝 · 브릿지 영상</b><span>무대 LED로 행사의 시작과 전환을 여는 영상</span><canvas data-gen="bars" aria-hidden="true"></canvas></li>
+        <li><b>미디어아트 · 인터랙티브</b><span>관람객의 움직임에 반응하는 화면과 바닥 LED 연출</span><canvas data-gen="grid" aria-hidden="true"></canvas></li>
+        <li><b>LED 해상도 리마스터</b><span>가지고 계신 영상을 LED 해상도와 비율에 맞춰 다시 편집</span><canvas data-gen="type" aria-hidden="true"></canvas></li>
+      </ul>
+    </section>
+
+    <section class="st-sec st-fit" id="pixelfit" aria-labelledby="fitT">
+      <div class="st-head">
+        <h2 id="fitT" class="st-h2"><span>Pixel</span> <span>Fit</span></h2>
+        <p>LED 크기만 알려주세요. 화면에 꼭 맞는 제작 해상도를 바로 계산합니다. 늘이거나 잘리지 않게, 픽셀 하나까지 맞춰 만듭니다.</p>
+      </div>
+      <div class="fit">
+        <div class="fit-in">
+          <label class="fit-field"><span>가로 (m)</span><input type="number" id="fitW" min="0.5" max="40" step="0.5" value="6"></label>
+          <label class="fit-field"><span>세로 (m)</span><input type="number" id="fitH" min="0.5" max="20" step="0.5" value="3"></label>
+          <fieldset class="fit-field"><legend>픽셀 간격</legend>
+            <div class="fit-pitch" id="fitPitch">
+              <button type="button" data-px="320">P1.5</button>
+              <button type="button" data-px="256">P1.95</button>
+              <button type="button" data-px="192" class="on">P2.6</button>
+              <button type="button" data-px="128">P3.9</button>
+            </div>
+          </fieldset>
+        </div>
+        <div class="fit-out">
+          <div class="fit-view"><div class="fit-screen" id="fitScreen"><canvas id="fitCanvas" aria-hidden="true"></canvas></div></div>
+          <dl class="fit-res">
+            <div><dt>제작 해상도</dt><dd id="fitRes">2304 × 1152 px</dd></div>
+            <div><dt>화면 비율</dt><dd id="fitRatio">2 : 1</dd></div>
+            <div><dt>캐비닛</dt><dd id="fitCab">12 × 6</dd></div>
+          </dl>
+          <button type="button" class="st-btn st-btn-fill" id="fitAsk">이 해상도로 의뢰하기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-sec" id="process" aria-labelledby="procT">
+      <div class="st-head">
+        <h2 id="procT" class="st-h2"><span>How</span> <span>It Goes</span></h2>
+        <p>화면을 아는 팀이라, 마지막 단계가 현장 LED 테스트입니다.</p>
+      </div>
+      <ol class="proc">
+        <li><b>브리프</b><span>행사, 화면 크기, 일정, 보여줄 내용을 함께 정리합니다.</span></li>
+        <li><b>콘셉트 · 스토리보드</b><span>장면 구성과 흐름을 그림으로 먼저 맞춥니다.</span></li>
+        <li><b>스타일 프레임</b><span>색, 질감, 타이포를 정지 화면으로 확정합니다.</span></li>
+        <li><b>모션 제작</b><span>LED 해상도에 맞춰 영상을 만들고 수정합니다.</span></li>
+        <li><b>현장 송출</b><span>실제 LED에 띄워 밝기와 색을 맞추고 송출합니다.</span></li>
+      </ol>
+    </section>
+
+    <section class="st-sec st-req" id="request" aria-labelledby="reqT">
+      <div class="st-head">
+        <h2 id="reqT" class="st-h2"><span>Start a</span> <span>Project</span></h2>
+        <p>아래 내용을 보내 주시면 기획 방향과 일정, 견적을 회신드립니다.</p>
+      </div>
+      <!-- '의뢰 보내기'를 누르면 적은 내용이 담긴 메일이 preview@pvw.co.kr 로 작성됩니다 -->
+      <form class="req" id="reqForm" data-mailto="preview@pvw.co.kr" novalidate>
+        <div class="req-row">
+          <label class="req-f"><span>회사명 <i>*</i></span><input name="company" required autocomplete="organization"></label>
+          <label class="req-f"><span>담당자 <i>*</i></span><input name="name" required autocomplete="name"></label>
+        </div>
+        <div class="req-row">
+          <label class="req-f"><span>연락처 <i>*</i></span><input name="tel" type="tel" required autocomplete="tel"></label>
+          <label class="req-f"><span>이메일</span><input name="mail" type="email" autocomplete="email"></label>
+        </div>
+        <fieldset class="req-f"><legend>필요한 콘텐츠</legend>
+          <div class="req-chips">
+            <label><input type="checkbox" name="kind" value="부스 메인 영상"><span>부스 메인 영상</span></label>
+            <label><input type="checkbox" name="kind" value="3D 모션그래픽"><span>3D 모션그래픽</span></label>
+            <label><input type="checkbox" name="kind" value="착시(아나모픽)"><span>착시(아나모픽)</span></label>
+            <label><input type="checkbox" name="kind" value="오프닝·브릿지 영상"><span>오프닝 · 브릿지</span></label>
+            <label><input type="checkbox" name="kind" value="미디어아트·인터랙티브"><span>미디어아트 · 인터랙티브</span></label>
+            <label><input type="checkbox" name="kind" value="해상도 리마스터"><span>해상도 리마스터</span></label>
+          </div>
+        </fieldset>
+        <div class="req-row">
+          <label class="req-f"><span>행사명 · 일정</span><input name="event" placeholder="2026 KIMES, 3월 12일"></label>
+          <label class="req-f"><span>LED 크기 · 해상도</span><input name="size" id="reqSize" placeholder="6 × 3 m 또는 2304 × 1152 px"></label>
+        </div>
+        <div class="req-row">
+          <label class="req-f"><span>영상 길이</span><input name="len" placeholder="30초 루프"></label>
+          <label class="req-f"><span>참고 링크</span><input name="ref" type="url" placeholder="https://"></label>
+        </div>
+        <label class="req-f"><span>내용</span><textarea name="body" rows="5" placeholder="보여주고 싶은 제품, 분위기, 꼭 들어가야 할 내용"></textarea></label>
+        <p class="req-msg" role="status" aria-live="polite"></p>
+        <button class="st-btn st-btn-fill st-btn-big" type="submit">의뢰 보내기</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="st-ft">
+    <a class="st-logo" href="index.html"><img src="images/logo-white.png" alt="Preview" width="414" height="275"><span>Content Studio</span></a>
+    <p>PREVIEW · 경기도 구리시 고산로 1 · <a href="mailto:preview@pvw.co.kr">preview@pvw.co.kr</a></p>
+    <a class="st-home" href="index.html">LED 설치 · 렌탈 홈페이지</a>
+  </footer>
+</div>
+
+<script src="js/studio.js"></script>
+</body>
+</html>

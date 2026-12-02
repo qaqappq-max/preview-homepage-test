@@ -1048,3 +1048,38 @@ h1, h2, h3, .gnb-a, .btn, .bento-t b, .work strong, .lu h3, .prod h3, .type h3, 
 .end-in b, .lb-title, .job-a b, .cr-steps b, .cr-why-list b, .dv b, .parts h3, .rg-body h2, .hero-since em { letter-spacing: -0.012em !important; }
 h1, h2 { line-height: 1.32; }
 .hero h1.hero-ko { line-height: 1.45; }
+
+/* 메인: 콘텐츠 스튜디오 입구 */
+.studio-door {
+  position: absolute; z-index: 3; right: max(40px, calc((100vw - var(--wrap)) / 2 + 40px)); top: 50%; transform: translateY(-38%);
+  width: 340px; padding: 3px; border-radius: 22px; color: #fff; isolation: isolate;
+  background: conic-gradient(from var(--sd-a, 0deg), #ff3b5c, #19e28d, #3d7bff, #ff3b5c);
+  box-shadow: 0 24px 60px -20px rgba(0,0,0,.7); animation: sd-spin 6s linear infinite;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s;
+}
+@property --sd-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes sd-spin { to { --sd-a: 360deg; } }
+.studio-door::before { content: ""; position: absolute; inset: 3px; z-index: -1; border-radius: 19px; background: #07070b; }
+.studio-door:hover { transform: translateY(calc(-38% - 6px)) scale(1.02); box-shadow: 0 34px 80px -20px rgba(61,123,255,.55); }
+.sd-screen { position: relative; display: block; height: 150px; border-radius: 19px 19px 0 0; overflow: hidden; background: #000; }
+.sd-screen canvas { width: 100%; height: 100%; display: block; }
+.sd-scan { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,.18) 50%, transparent 100%); background-size: 100% 40%; background-repeat: no-repeat; animation: sd-scan 3.2s ease-in-out infinite; mix-blend-mode: screen; }
+@keyframes sd-scan { from { background-position: 0 -60%; } to { background-position: 0 160%; } }
+.sd-body { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 22px; }
+.sd-tag { display: inline-flex; align-items: center; gap: 8px; font-family: "Montserrat", var(--display); font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #c9c9d3; }
+.sd-tag i { width: 4px; height: 12px; border-radius: 1px; margin-right: -6px; }
+.sd-tag i:nth-child(1) { background: #ff3b5c; } .sd-tag i:nth-child(2) { background: #19e28d; } .sd-tag i:nth-child(3) { background: #3d7bff; margin-right: 2px; }
+.sd-body b { font-family: var(--display); font-size: 22px; font-weight: 800; line-height: 1.35; }
+.sd-go { display: inline-flex; align-items: center; justify-content: space-between; margin-top: 6px; padding: 12px 14px 12px 18px; border-radius: 999px; background: #fff; color: #07070b; font-family: var(--display); font-size: 15px; font-weight: 700; }
+.sd-go em { width: 26px; height: 26px; border-radius: 50%; background: #07070b; position: relative; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.sd-go em::after { content: ""; position: absolute; left: 10px; top: 8px; border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.studio-door:hover .sd-go em { transform: translateX(4px); }
+.js .hero .studio-door { opacity: 0; transition: opacity .9s ease .7s, transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
+.js .hero.in .studio-door { opacity: 1; }
+@media (max-width: 1180px) { .studio-door { width: 290px; } .sd-screen { height: 120px; } .sd-body b { font-size: 19px; } }
+@media (max-width: 1024px) {
+  .studio-door { position: relative; right: auto; top: auto; transform: none; margin: 28px 24px 0; width: auto; max-width: 420px; }
+  .studio-door:hover { transform: translateY(-4px); }
+  .hero { flex-wrap: wrap; align-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .studio-door, .sd-scan { animation: none; } }

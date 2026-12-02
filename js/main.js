@@ -514,4 +514,38 @@
     }).catch(function () {});
   }
 
+
+  // ── 메인: 콘텐츠 스튜디오 입구의 작은 LED 화면 ──
+  var door = $('#doorField');
+  if (door) {
+    var dctx = door.getContext('2d'), dlow = document.createElement('canvas'), dlx = dlow.getContext('2d'), dimg, dc, dr, dP, dpat;
+    var dsize = function () {
+      var w = door.clientWidth, h = door.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dP = Math.max(3, Math.round(5 * dpr)); dc = Math.ceil(w * dpr / dP); dr = Math.ceil(h * dpr / dP);
+      door.width = dc * dP; door.height = dr * dP; dlow.width = dc; dlow.height = dr; dimg = dlx.createImageData(dc, dr);
+      var t = document.createElement('canvas'); t.width = t.height = dP; var tc = t.getContext('2d');
+      tc.fillStyle = '#000'; tc.fillRect(0, 0, dP, dP); tc.globalCompositeOperation = 'destination-out'; tc.beginPath(); tc.arc(dP / 2, dP / 2, dP * .38, 0, 6.2832); tc.fill();
+      dpat = dctx.createPattern(t, 'repeat');
+    };
+    var cols3 = [[255, 59, 92], [25, 226, 141], [61, 123, 255]];
+    var ddraw = function (t) {
+      var d = dimg.data, i = 0;
+      for (var y = 0; y < dr; y++) for (var x = 0; x < dc; x++) {
+        var u = x / dc * 5, v = y / dr * 2.4;
+        var n = (Math.sin(u + t * .8 + Math.sin(v * 2 - t * .6) * 1.4) + Math.sin(v * 2.2 + u * .6 - t * .5) + 2) / 4;
+        var k = Math.floor(n * 3) % 3, f = n * 3 - Math.floor(n * 3), a = cols3[k], b = cols3[(k + 1) % 3], br = .35 + .65 * Math.pow(n, 1.4);
+        d[i++] = (a[0] + (b[0] - a[0]) * f) * br; d[i++] = (a[1] + (b[1] - a[1]) * f) * br; d[i++] = (a[2] + (b[2] - a[2]) * f) * br; d[i++] = 255;
+      }
+      dlx.putImageData(dimg, 0, 0); dctx.imageSmoothingEnabled = false; dctx.drawImage(dlow, 0, 0, door.width, door.height);
+      dctx.fillStyle = dpat; dctx.fillRect(0, 0, door.width, door.height);
+    };
+    dsize(); ddraw(1.5);
+    window.addEventListener('resize', function () { dsize(); ddraw(performance.now() / 1000); });
+    if (!reduce) {
+      var dlast = 0, dvis = true;
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { dvis = es[0].isIntersecting; }).observe(door);
+      (function dloop(ms) { requestAnimationFrame(dloop); if (!dvis || document.hidden || ms - dlast < 40) return; dlast = ms; ddraw(ms / 1000); })(0);
+    }
+  }
+
 })();
