@@ -310,103 +310,22 @@
     });
   });
 
-  // ── 바로 해 보기 1: 럭키 룰렛 ──
-  var wheel = $('#spinWheel');
-  if (wheel) {
-    var PRIZE = ['텀블러', '커피 쿠폰', '에코백', '한 번 더', '스티커', '보조배터리', '키링', '다음 기회에'];
-    var COL = ['#ff3b5c', '#3d7bff', '#19e28d', '#f5c400', '#ff3b5c', '#3d7bff', '#19e28d', '#3a3a46'];
-    var wc = wheel.getContext('2d'), rot = 0, spinning = false, seg = TAU / PRIZE.length;
-    var drawWheel = function () {
-      var W = wheel.width, cx = W / 2, R = W / 2 - 8;
-      wc.clearRect(0, 0, W, W);
-      PRIZE.forEach(function (p, i) {
-        var a0 = rot + i * seg - Math.PI / 2;
-        wc.beginPath(); wc.moveTo(cx, cx); wc.arc(cx, cx, R, a0, a0 + seg); wc.closePath();
-        wc.fillStyle = COL[i]; wc.fill(); wc.strokeStyle = '#07070b'; wc.lineWidth = 4; wc.stroke();
-        wc.save(); wc.translate(cx, cx); wc.rotate(a0 + seg / 2);
-        wc.fillStyle = i === 3 ? '#07070b' : '#fff'; wc.font = '700 26px Paperlogy, sans-serif'; wc.textAlign = 'right'; wc.textBaseline = 'middle';
-        wc.fillText(p, R - 22, 0); wc.restore();
-      });
-      wc.beginPath(); wc.arc(cx, cx, 46, 0, TAU); wc.fillStyle = '#07070b'; wc.fill();
-      wc.lineWidth = 6; wc.strokeStyle = '#f3f3f6'; wc.stroke();
-      wc.fillStyle = '#f3f3f6'; wc.font = '900 18px Unbounded, sans-serif'; wc.textAlign = 'center'; wc.textBaseline = 'middle'; wc.fillText('SPIN', cx, cx + 1);
-    };
-    var spinOut = $('#spinOut'), spinGo = $('#spinGo');
-    spinGo.addEventListener('click', function () {
-      if (spinning) return;
-      spinning = true; spinGo.disabled = true; spinOut.textContent = '';
-      var pick = Math.floor(Math.random() * PRIZE.length);
-      var target = TAU * (5 + Math.floor(Math.random() * 3)) - (pick * seg + seg / 2) - (rot % TAU) + (Math.random() - .5) * seg * .6;
-      var from = rot, dur = reduce ? 10 : 4200, t0 = performance.now();
-      (function step(now) {
-        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-        rot = from + target * e; drawWheel();
-        if (k < 1) requestAnimationFrame(step);
-        else { spinning = false; spinGo.disabled = false; spinOut.textContent = PRIZE[pick] === '다음 기회에' ? '아쉬워요, 다음 기회에!' : PRIZE[pick] === '한 번 더' ? '한 번 더 돌려 보세요!' : '당첨! ' + PRIZE[pick]; }
-      })(t0);
-    });
-    if (document.fonts) document.fonts.ready.then(drawWheel); drawWheel();
+  // ── 바로 해 보기: 키오스크 화면 바꾸기 ──
+  var ptabs = $$('.play-tab'), ptv = $('#playTv'), pfull = $('#playFull');
+  function ptab(t, focus) {
+    ptabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+    ptv.src = 'kiosk.html?app=' + t.dataset.app + '&embed=1';
+    ptv.title = '체험 콘텐츠: ' + t.querySelector('b').textContent;
+    pfull.href = 'kiosk.html?app=' + t.dataset.app;
+    if (focus) t.focus();
   }
-
-  // ── 바로 해 보기 2: OX 퀴즈 ──
-  var quizQ = $('#quizQ');
-  if (quizQ) {
-    var QS = [
-      ['P2.6 LED는 소자 사이 간격이 2.6mm라는 뜻이다.', 'O', '맞아요. 숫자가 작을수록 더 촘촘하고 또렷합니다.'],
-      ['LED 화면에는 가로세로 비율이 달라도 아무 영상이나 꽉 맞는다.', 'X', '화면 비율에 맞춰 만들어야 잘리거나 늘어나지 않습니다.'],
-      ['휘어지는 LED로 원기둥 모양 화면을 만들 수 있다.', 'O', '맞아요. 곡면 LED를 이어 기둥을 감쌀 수 있습니다.'],
-      ['터치 TV 프로그램은 회사 로고와 색으로 바꿀 수 없다.', 'X', '로고, 색, 문항, 사진 모두 행사에 맞춰 바꿉니다.']
-    ];
-    var qi = 0, score = 0, lock = false, qN = $('#quizN'), qOut = $('#quizOut'), oxs = $$('.ox');
-    var showQ = function () {
-      oxs.forEach(function (b) { b.classList.remove('right', 'wrong'); b.disabled = false; });
-      if (qi >= QS.length) {
-        qN.textContent = 'RESULT'; quizQ.textContent = QS.length + '문제 중 ' + score + '문제 정답!';
-        qOut.textContent = '다시 하려면 아무 버튼이나 누르세요'; return;
-      }
-      qN.textContent = 'Q' + (qi + 1) + ' / ' + QS.length; quizQ.textContent = QS[qi][0]; qOut.textContent = '';
-    };
-    oxs.forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (lock) return;
-        if (qi >= QS.length) { qi = 0; score = 0; showQ(); return; }
-        var ok = b.dataset.a === QS[qi][1]; lock = true;
-        b.classList.add(ok ? 'right' : 'wrong'); if (ok) score++;
-        qOut.textContent = (ok ? '정답! ' : '아쉬워요. ') + QS[qi][2];
-        setTimeout(function () { qi++; lock = false; showQ(); }, reduce ? 300 : 1700);
-      });
+  ptabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { if (t.getAttribute('aria-selected') !== 'true') ptab(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = ptabs.length, k = e.key;
+      if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); ptab(ptabs[(i + 1) % n], true); }
+      if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); ptab(ptabs[(i - 1 + n) % n], true); }
     });
-    showQ();
-  }
-
-  // ── 바로 해 보기 3: 반응속도 게임 ──
-  var rgrid = $('#reactGrid');
-  if (rgrid) {
-    for (var ci = 0; ci < 9; ci++) { var cb = document.createElement('button'); cb.type = 'button'; cb.setAttribute('aria-label', (ci + 1) + '번 칸'); rgrid.appendChild(cb); }
-    var cells = $$('button', rgrid), rScore = $('#reactScore'), rTime = $('#reactTime'), rOut = $('#reactOut'), rGo = $('#reactGo');
-    var lit = -1, pts = 0, left = 0, timer = null, playing = false, best = 0;
-    try { best = +localStorage.getItem('pv-react-best') || 0; } catch (e) {}
-    if (best) rOut.textContent = '최고 기록 ' + best + '점';
-    var light = function () {
-      if (lit > -1) cells[lit].classList.remove('lit');
-      var n; do { n = Math.floor(Math.random() * 9); } while (n === lit);
-      lit = n; cells[lit].classList.add('lit');
-    };
-    var end = function () {
-      playing = false; clearInterval(timer); if (lit > -1) cells[lit].classList.remove('lit'); lit = -1; rGo.disabled = false; rGo.textContent = '다시';
-      if (pts > best) { best = pts; try { localStorage.setItem('pv-react-best', best); } catch (e) {} rOut.textContent = '새 기록! ' + pts + '점'; }
-      else rOut.textContent = pts + '점 · 최고 기록 ' + best + '점';
-    };
-    rGo.addEventListener('click', function () {
-      pts = 0; left = 15; playing = true; rGo.disabled = true; rScore.textContent = '0점'; rTime.textContent = '15초'; rOut.textContent = '불이 켜진 칸을 누르세요!';
-      light();
-      timer = setInterval(function () { left--; rTime.textContent = left + '초'; if (left <= 0) end(); }, 1000);
-    });
-    rgrid.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b || !playing) return;
-      var i = cells.indexOf(b);
-      if (i === lit) { pts++; rScore.textContent = pts + '점'; b.classList.add('hit'); setTimeout(function () { b.classList.remove('hit'); }, 120); light(); }
-    });
-  }
+  });
 
 })();

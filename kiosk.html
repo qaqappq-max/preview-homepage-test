@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>PREVIEW 체험 키오스크</title>
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="images/icon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="css/kiosk.css">
+</head>
+<body>
+<!--
+  전시장 터치 TV·키오스크용 체험 프로그램
+  kiosk.html?app=spin   럭키 룰렛
+  kiosk.html?app=quiz   OX 퀴즈
+  kiosk.html?app=react  반응속도 챌린지
+  선택: &title=행사이름   (화면 위 행사명)
+  운영자 설정: 왼쪽 위 로고를 2초 동안 누르고 있으면 열립니다 (경품·확률·수량, 퀴즈 문항, 순위 초기화).
+-->
+<div class="k-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="k-top">
+  <button type="button" class="k-logo" id="kLogo" aria-label="운영자 설정 (2초 동안 누르기)"><img src="images/logo-white.png" alt="Preview"></button>
+  <p class="k-title" id="kTitle"></p>
+  <div class="k-tools">
+    <button type="button" class="k-tool" id="kSound" aria-label="소리 켜기"></button>
+    <button type="button" class="k-tool" id="kFull" aria-label="전체 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</header>
+
+<main class="k-stage">
+  <!-- 럭키 룰렛 -->
+  <section class="app" data-app="spin">
+    <div class="spin-wrap">
+      <div class="spin-box" id="spinBox">
+        <canvas id="wheel" aria-label="경품 룰렛"></canvas>
+        <div class="spin-ptr" id="spinPtr" aria-hidden="true"></div>
+      </div>
+      <div class="spin-side">
+        <h1 class="k-h"><span>LUCKY</span><span>SPIN</span></h1>
+        <p class="k-sub" id="spinHint">룰렛을 손가락으로 힘껏 돌리거나<br>아래 버튼을 눌러 주세요</p>
+        <button type="button" class="k-btn" id="spinBtn">돌리기</button>
+      </div>
+    </div>
+    <div class="attract" id="spinAttract"><p>화면을 터치해서<br><b>경품 룰렛</b>에 도전하세요</p><span class="tap" aria-hidden="true"></span></div>
+    <div class="result" id="spinRes" hidden>
+      <div class="result-card">
+        <p class="result-k" id="spinResK"></p>
+        <p class="result-big" id="spinResBig"></p>
+        <p class="result-s" id="spinResS"></p>
+        <button type="button" class="k-btn" id="spinResOk">확인</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OX 퀴즈 -->
+  <section class="app" data-app="quiz">
+    <div class="scr on" id="qAttract">
+      <h1 class="k-h"><span>OX</span><span>QUIZ</span></h1>
+      <p class="k-sub" id="qIntro"></p>
+      <button type="button" class="k-btn" id="qStart">시작하기</button>
+    </div>
+    <div class="scr" id="qPlay">
+      <div class="q-top"><div class="q-dots" id="qDots"></div>
+        <svg class="q-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle id="qRing" cx="50" cy="50" r="44"/></svg>
+        <span class="q-sec" id="qSec">10</span></div>
+      <p class="q-num" id="qNum"></p>
+      <p class="q-q" id="qQ"></p>
+      <div class="q-ans"><button type="button" class="q-o" data-a="O" aria-label="O, 맞다">O</button><button type="button" class="q-x" data-a="X" aria-label="X, 아니다">X</button></div>
+      <div class="q-exp" id="qExp" hidden><b id="qExpK"></b><span id="qExpT"></span></div>
+    </div>
+    <div class="scr" id="qResult">
+      <p class="result-k">RESULT</p>
+      <p class="q-score"><b id="qScore">0</b><span id="qTotal"></span></p>
+      <p class="result-s" id="qMsg"></p>
+      <button type="button" class="k-btn" id="qAgain">처음으로</button>
+    </div>
+  </section>
+
+  <!-- 반응속도 챌린지 -->
+  <section class="app" data-app="react">
+    <div class="scr on" id="rAttract">
+      <h1 class="k-h"><span>REACTION</span><span>CHALLENGE</span></h1>
+      <p class="k-sub">불이 켜진 칸을 빠르게 누르세요.<br><b class="g">초록은 +1</b>, <b class="r">빨강은 -3</b>. 시간은 20초!</p>
+      <button type="button" class="k-btn" id="rStart">도전하기</button>
+      <ol class="board" id="rBoard1"></ol>
+    </div>
+    <div class="scr" id="rPlay">
+      <div class="r-hud"><span class="r-score"><b id="rScore">0</b>점</span><span class="r-combo" id="rCombo"></span><span class="r-time" id="rTime">20.0</span></div>
+      <div class="r-bar"><i id="rBar"></i></div>
+      <div class="r-grid" id="rGrid"></div>
+      <div class="r-count" id="rCount" aria-live="assertive"></div>
+    </div>
+    <div class="scr" id="rResult">
+      <p class="result-k">SCORE</p>
+      <p class="q-score"><b id="rFinal">0</b><span>점</span></p>
+      <div class="r-name" id="rName" hidden>
+        <p class="result-s">순위에 들었어요! 이니셜을 남겨 주세요</p>
+        <div class="r-slots" id="rSlots"></div>
+        <button type="button" class="k-btn" id="rSave">등록</button>
+      </div>
+      <ol class="board" id="rBoard2"></ol>
+      <button type="button" class="k-btn k-btn-line" id="rAgain">처음으로</button>
+    </div>
+  </section>
+</main>
+
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+<!-- 운영자 설정 -->
+<dialog class="settings" id="settings" aria-labelledby="setT">
+  <form method="dialog" class="set-in">
+    <h2 id="setT">운영자 설정</h2>
+    <label class="set-f"><span>행사 이름 (화면 위에 표시)</span><input id="setTitle" placeholder="2026 KIMES · PREVIEW 부스"></label>
+    <div data-for="spin"><label class="set-f"><span>경품 (한 줄에 하나: 이름, 비율, 수량) · 수량을 비우면 무제한</span><textarea id="setPrizes" rows="9"></textarea></label>
+      <p class="set-note" id="setStock"></p></div>
+    <div data-for="quiz"><label class="set-f"><span>문제 (한 줄에 하나: 문제 | O 또는 X | 해설)</span><textarea id="setQuiz" rows="9"></textarea></label>
+      <label class="set-f"><span>안내 문구</span><input id="setQuizIntro"></label></div>
+    <div data-for="react"><p class="set-note">순위표에 지금 <b id="setBoardN">0</b>명이 있습니다.</p></div>
+    <div class="set-btns">
+      <button type="button" class="k-btn k-btn-line sm" id="setReset">수량·순위 초기화</button>
+      <button type="button" class="k-btn k-btn-line sm" id="setCancel">닫기</button>
+      <button type="button" class="k-btn sm" id="setSave">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/kiosk.js"></script>
+</body>
+</html>
