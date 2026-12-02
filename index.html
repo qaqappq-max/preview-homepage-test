@@ -114,12 +114,12 @@
   </div>
   <!-- 콘텐츠 스튜디오 입구 -->
   <a class="studio-door" href="content.html" aria-label="콘텐츠 제작 의뢰: PREVIEW Content Studio로 이동">
-    <span class="sd-screen" aria-hidden="true"><canvas id="doorField"></canvas><span class="sd-scan"></span></span>
-    <span class="sd-body">
-      <span class="sd-tag"><i></i><i></i><i></i>Content Studio</span>
-      <b>화면에 띄울 영상,<br>저희가 만듭니다</b>
-      <span class="sd-go">콘텐츠 제작 의뢰<em aria-hidden="true"></em></span>
-    </span>
+    <svg class="sd-ring" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="sdPath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+      <text><textPath href="#sdPath" textLength="500" lengthAdjust="spacing">CONTENT STUDIO · 콘텐츠 제작 의뢰 · CONTENT STUDIO · 콘텐츠 제작 의뢰 ·</textPath></text>
+    </svg>
+    <span class="sd-core" aria-hidden="true"><canvas id="doorField"></canvas><em></em></span>
+    <span class="sd-label" aria-hidden="true">영상 · 인터랙티브 · 터치 프로그램</span>
   </a>
   <a class="hero-cue" href="#lineup" aria-label="아래로 내려가기">아래로<i></i></a>
 </section>
