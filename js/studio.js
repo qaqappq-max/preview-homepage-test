@@ -227,6 +227,19 @@
     $$('.rv').forEach(function (el) { ro.observe(el); });
   } else $$('.rv').forEach(function (el) { el.classList.add('in'); });
 
+  // ── 작업 영상: 화면에 보일 때만 재생 ──
+  var wvids = $$('.wk-media video');
+  if (wvids.length && !reduce && 'IntersectionObserver' in window) {
+    var vo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (v.preload === 'none') { v.preload = 'auto'; v.load(); } var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else v.pause();
+      });
+    }, { rootMargin: '200px 0px' });
+    wvids.forEach(function (v) { vo.observe(v); });
+  }
+
   // ── Pixel Fit ──
   var fitW = $('#fitW'), fitH = $('#fitH'), fitPx = 192, fitCv = $('#fitCanvas'), fitScreen = $('#fitScreen');
   var gcd = function (a, b) { return b ? gcd(b, a % b) : a; };
